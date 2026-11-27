@@ -74,6 +74,39 @@ h3{font-size:22px;font-weight:700}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .filters button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .card[hidden]{display:none}
+.case-btn{margin-top:4px;align-self:flex-start;font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.case-btn:hover{background:var(--ink);color:var(--bg)}
+.case-btn:focus-visible,.case-close:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.case{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px}
+.case[hidden]{display:none}
+.case-back{position:absolute;inset:0;background:color-mix(in srgb,#0e1116 72%,transparent)}
+.case-panel{position:relative;width:min(860px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--bg);color:var(--ink);border-radius:18px;padding:clamp(22px,4vw,40px);box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.case-close{position:sticky;top:0;float:right;font:inherit;font-weight:700;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;margin:-6px -6px 0 12px}
+.case-meta{color:var(--soft);margin:0 0 8px;font-size:15px}
+.case-panel h2{margin:0 0 20px;font-size:clamp(26px,3.4vw,36px)}
+.case-panel h3{font-size:17px;margin:22px 0 8px}
+.case-body p{margin:0 0 8px;max-width:70ch}
+.case-body ol{margin:0;padding-left:22px;max-width:72ch}
+.case-body ol li{margin-bottom:6px}
+.case-body ol.flow{padding:0;max-width:none}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,128px),1fr));gap:10px;margin:6px 0 4px;list-style:none;padding:0;counter-reset:st}
+.flow li{position:relative;background:var(--panel);border-radius:12px;padding:12px 14px;border-top:5px solid var(--blue);counter-increment:st}
+.flow li::before{content:counter(st);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;font-weight:800;margin-bottom:6px}
+.flow b{display:block;font-size:15px}
+.flow span{font-size:14px;color:var(--soft)}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:6px 0 4px}
+.zone{border:2px dashed var(--rule);border-radius:14px;padding:12px 14px}
+.zone b{display:block;margin-bottom:8px;font-size:15px}
+.zone ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.zone li{background:var(--panel);border-radius:8px;padding:6px 10px;font-size:14px;border-left:4px solid var(--red)}
+.sev{display:grid;gap:6px;max-width:520px;margin:6px 0}
+.sev div{display:grid;grid-template-columns:72px minmax(0,1fr) 28px;gap:10px;align-items:center;font-size:14px}
+.sev i{display:block;height:14px;border-radius:7px;background:var(--red)}
+.sev em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.case-tools{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.case-tools li{font-size:14px;padding:5px 12px;border-radius:999px;background:var(--panel)}
+.case-note{font-size:14px;color:var(--soft);margin-top:18px}
+
 .showmore{display:flex;justify-content:center;margin-top:28px}
 .showmore[hidden]{display:none}
 .showmore button{font:inherit;font-weight:700;min-height:48px;padding:0 24px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
@@ -118,6 +151,7 @@ footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
 @media(max-width:760px){.hero,.about,.contact,.work{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.fig{min-height:460px}.filters{flex-wrap:nowrap;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding:0 16px 6px;scrollbar-width:none}.filters button{flex:none}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}nav a{flex:none}.card{padding:22px}.ed{padding:22px}nav a{padding:10px 8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}.fig .run{display:none}}
+@media(min-width:900px){.flow{grid-template-columns:repeat(var(--n),minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -199,6 +233,7 @@ footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
           <p>A flood-intelligence dashboard that brings cyclone tracks, river catchments, river gauges and satellite water observations from the Bureau of Meteorology, Digital Earth Australia and Queensland open data into one interactive map for QFD decision-makers.</p>
           <p class="take"><b>Why it matters:</b> a working system for an emergency services client, built across two semesters with sprints, stand-ups and sprint reviews.</p>
           <ul class="chips"><li>React</li><li>Leaflet</li><li>GeoJSON</li><li>REST APIs</li><li>Node.js</li><li>Spring Boot</li><li>PostgreSQL</li><li>MongoDB Atlas</li><li>Python</li><li>GeoPandas</li><li>Jira</li></ul>
+          <button type="button" class="case-btn" data-case="qfd">Read case study</button>
         </article>
         <article class="card" data-c="net">
           <span class="tag" style="color:var(--blue)"><i></i>Networks and security · IFN658</span>
@@ -206,6 +241,7 @@ footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
           <p class="ctx">Weekly practicals in Cisco Packet Tracer</p>
           <p>Designed and applied IPv4 addressing schemes, subnetting and supernetting; configured static and RIP routing; segmented networks with VLANs and VTP; enabled inter-VLAN routing with router-on-a-stick and a Layer 3 switch; and restricted traffic with standard and extended ACLs. Also configured Linux and Windows networking on virtual machines.</p>
           <ul class="chips"><li>Cisco Packet Tracer</li><li>Static and RIP routing</li><li>VLANs</li><li>VTP</li><li>Inter-VLAN routing</li><li>ACLs</li><li>Subnetting</li></ul>
+          <button type="button" class="case-btn" data-case="cisco">Read case study</button>
         </article>
         <article class="card" data-c="net gov">
           <span class="tag" style="color:var(--blue)"><i></i>Networks and security · IFN658</span>
@@ -213,6 +249,7 @@ footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
           <p class="ctx">Team of three · Wireshark investigation and network defence design</p>
           <p>Found overlapping IP fragments, invalid source MAC addresses and unanswered ICMP requests in a capture, identified a Ping of Death attack, and designed defences: a stateful firewall with fragment reassembly inspection, ICMP rate limiting and packet size filtering, mapped to the OSI layers they work at.</p>
           <ul class="chips"><li>Wireshark</li><li>IP and ICMP headers</li><li>Stateful firewall</li><li>ACLs</li><li>IPS</li><li>OSI model</li></ul>
+          <button type="button" class="case-btn" data-case="packet">Read case study</button>
         </article>
         <article class="card" data-c="net gov">
           <span class="tag" style="color:var(--blue)"><i></i>Security and networking · IFN553</span>
@@ -220,6 +257,7 @@ footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
           <p class="ctx">Team of three · Conclusions and recommendations</p>
           <p>Investigated why a hospital's patient records server stopped responding. Traffic analysis showed a flood of ICMP echo requests from many addresses with no replies, a distributed denial of service attack. Recommended network controls to keep critical healthcare services available.</p>
           <ul class="chips"><li>Wireshark</li><li>ICMP</li><li>DDoS</li><li>Root cause analysis</li><li>Healthcare</li></ul>
+          <button type="button" class="case-btn" data-case="hospital">Read case study</button>
         </article>
         <article class="card" data-c="sec net">
           <span class="tag" style="color:var(--red)"><i></i>Ethical hacking · IFN656</span>
@@ -227,6 +265,7 @@ footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
           <p class="ctx">Individual · Black-box assessment from a Kali host</p>
           <p>Discovered and profiled every live host across two subnets, including a WordPress web server, a MariaDB and phpMyAdmin database server, a Windows SQL, RDP and FTP server and a developer machine, then drew the network map. Stayed strictly within scope with no exploitation.</p>
           <ul class="chips"><li>Kali Linux</li><li>Nmap</li><li>Gobuster</li><li>Netcat</li><li>smbclient</li><li>Network mapping</li></ul>
+          <button type="button" class="case-btn" data-case="recon">Read case study</button>
         </article>
         <article class="card" data-c="cloud net">
           <span class="tag" style="color:var(--green)"><i></i>Software life cycle management · IFN636</span>
@@ -234,6 +273,7 @@ footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
           <p class="ctx">Team of four · Requirements to deployment</p>
           <p>A traffic violation management system taken from requirements and Figma designs to a three-tier app using seven design patterns, deployed on AWS EC2 with an automated GitHub Actions pipeline. Every unit and API test passed before release.</p>
           <ul class="chips"><li>AWS EC2</li><li>GitHub Actions</li><li>PM2</li><li>React</li><li>Node.js</li><li>MongoDB</li><li>Mocha and Chai</li><li>Postman</li></ul>
+          <button type="button" class="case-btn" data-case="cloud">Read case study</button>
         </article>
         <article class="card" data-c="sec net">
           <span class="tag" style="color:var(--red)"><i></i>Ethical hacking · IFN656</span>
@@ -242,6 +282,7 @@ footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
           <p>Tested a simulated organisation across a DMZ, an internal Active Directory subnet and a backup subnet that was only found by pivoting through a compromised server. Chained web application flaws into full domain compromise, then wrote risk-rated findings and a remediation plan for the business.</p>
           <p class="take"><b>Why it matters:</b> shows how weak segmentation and legacy services let one perimeter breach reach backup and recovery systems.</p>
           <ul class="chips"><li>PTES</li><li>NIST SP 800-115</li><li>Nmap</li><li>Metasploit</li><li>Impacket</li><li>John the Ripper</li><li>Active Directory</li><li>Network segmentation</li></ul>
+          <button type="button" class="case-btn" data-case="pentest">Read case study</button>
         </article>
         <article class="card" data-c="ind cloud">
           <span class="tag" style="color:var(--green)"><i></i>Industry · Infosys</span>
@@ -256,6 +297,7 @@ footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
           <p class="ctx">Team of four · Business impact analysis, policy and plan</p>
           <p>For a 5,000-staff insurer with hybrid on-premises and cloud infrastructure: a business impact analysis with recovery time and recovery point objectives, an incident response policy with roles and severity ratings, and a response plan covering the full incident lifecycle.</p>
           <ul class="chips"><li>Business impact analysis</li><li>RTO and RPO</li><li>Incident response</li><li>Policy writing</li></ul>
+          <button type="button" class="case-btn" data-case="ir">Read case study</button>
         </article>
         <article class="card" data-c="gov">
           <span class="tag" style="color:var(--amberink)"><i></i>Cyber security and governance · IFN635</span>
@@ -277,6 +319,7 @@ footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
           <p class="ctx">Team of four · Attack simulation and incident response</p>
           <p>Built an isolated VirtualBox lab with a Kali attacker and two Lubuntu workstations on a host-only network, ran phishing and spear-phishing campaigns against a fictional managed IT provider, then worked the incident through detection, triage, containment, eradication and recovery.</p>
           <ul class="chips"><li>VirtualBox</li><li>Kali Linux</li><li>GoPhish</li><li>MailHog</li><li>Docker</li><li>Social-Engineer Toolkit</li><li>Incident response</li></ul>
+          <button type="button" class="case-btn" data-case="phish">Read case study</button>
         </article>
         <article class="card" data-c="sec net">
           <span class="tag" style="color:var(--red)"><i></i>Hands-on labs · TryHackMe</span>
@@ -428,6 +471,15 @@ footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
   </section>
 </main>
 
+<div class="case" id="case" hidden>
+  <div class="case-back" data-close></div>
+  <section class="case-panel" role="dialog" aria-modal="true" aria-labelledby="case-title">
+    <button type="button" class="case-close" data-close aria-label="Close case study">Close</button>
+    <p class="case-meta" id="case-meta"></p>
+    <h2 id="case-title"></h2>
+    <div class="case-body" id="case-body"></div>
+  </section>
+</div>
 <footer class="band" style="padding-block:24px">
   <div class="wrap">© 2026 Manan Mistry · Brisbane, Australia</div>
 </footer>
@@ -506,6 +558,113 @@ footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
     if(!expanded) document.getElementById('work').scrollIntoView({behavior:'smooth'});
   });
   render();
+  const CASES={
+    qfd:{title:"Advancing Flood Intelligence",meta:"QUT Industry Project with the Queensland Fire Department · Team of five · 2025 to 2026 · Backend and integration lead",
+      problem:"Flood data that QFD relies on sat in separate places and formats: cyclone tracks, catchment boundaries and river gauge readings from the Bureau of Meteorology and Queensland open data, and satellite water observations from Digital Earth Australia. Decision-makers had no single view of them.",
+      diagram:{type:"flow",steps:[["Data sources","BoM, Digital Earth Australia, Queensland open data"],["Ingest and clean","Python, Pandas, GeoPandas"],["Store","Geospatial database"],["Serve","REST APIs"],["Visualise","React and Leaflet map"]]},
+      did:["Profiled raw CSV and shapefile data, fixed bad coordinates and timestamps, and removed duplicates in Python.","Designed the storage schema for cyclone tracks, catchment polygons, river gauges and satellite layers.","Built REST APIs that serve the processed data to the map front end.","Added layers for cyclone paths, catchments and basins, river gauge levels against flood thresholds, and satellite flood extent.","Protected the system with role-based access, secrets kept out of version control, and API rate limiting.","Coordinated planning, task allocation and stakeholder meetings, with Jira sprints, stand-ups and sprint reviews."],
+      tools:["Python","Pandas","GeoPandas","REST APIs","React","Leaflet","GeoJSON","Spring Boot","Node.js","MongoDB Atlas","PostgreSQL","Jira","GitHub"],
+      result:"The QFD supervisor approved the prototype as the minimum viable product, praising the interface, data accuracy and visualisation, and the work continued into a second phase with handover documentation and a demo.",
+      shows:"System integration across several government data sources, backend and API design, security controls, and delivery for a critical-services client."},
+    cisco:{title:"Cisco routing, switching and secure network labs",meta:"Networks and Security (IFN658) · Weekly practicals · 2025",
+      problem:"Build working enterprise-style networks from scratch and secure them, the way a network engineer would on real Cisco equipment.",
+      diagram:{type:"flow",steps:[["Address","IPv4 addressing scheme"],["Subnet","Subnetting and supernetting"],["Route","Static routes and RIP"],["Segment","VLANs and VTP"],["Connect","Inter-VLAN routing"],["Secure","Standard and extended ACLs"]]},
+      did:["Designed IPv4 addressing schemes and applied them to routers, switches and hosts.","Subnetted and supernetted networks to fit given host counts.","Configured static routing and dynamic routing with RIP between networks.","Segmented a network into VLANs and kept the VLAN database consistent with a VTP server.","Enabled routing between VLANs with a router-on-a-stick and with a Layer 3 switch.","Used standard ACLs to block a VLAN and extended ACLs to limit specific traffic.","Configured Linux and Windows networking on virtual machines and analysed ARP, ICMP, TCP and UDP in Wireshark."],
+      tools:["Cisco Packet Tracer","VLANs","VTP","RIP","ACLs","Linux","Windows","VirtualBox","Wireshark"],
+      result:"Scored 46 out of 50 on the addressing and routing practical test, and 46.5 out of 50 on protocol analysis.",
+      shows:"Hands-on Cisco routing and switching, network segmentation and access control, the core of LAN and WAN work."},
+    packet:{title:"Packet capture analysis: fragmentation denial of service",meta:"Networks and Security (IFN658) · Team of three · 2025",
+      problem:"A file server stopped answering. The team was given a packet capture and asked to explain what went wrong, identify the attack and design network defences.",
+      diagram:{type:"flow",steps:[["Capture","Wireshark trace"],["Anomalies","Overlapping fragments, invalid MACs, no ICMP replies"],["Diagnosis","Ping of Death style fragmentation attack"],["Controls","Firewall, ACLs, IPS, rate limits"]]},
+      did:["Explained normal IP behaviour: addressing, TTL and fragmentation with flags and offsets.","Found fragments sharing one IP ID with overlapping offsets, which corrupt reassembly.","Spotted source MAC addresses with the group bit set, which breaks Ethernet rules and suggests spoofing.","Matched unanswered ICMP echo requests to the malformed fragments.","Designed two controls and placed them in the OSI model: a stateful firewall that reassembles fragments before filtering (layers 3 and 4), and ICMP rate limiting with packet-size filtering on routers and firewalls (layer 3).","Weighed each control's benefits and limits, such as CPU cost and blocking legitimate ping and traceroute."],
+      tools:["Wireshark","IPv4 header analysis","ICMP","Ethernet","Stateful firewall","ACLs","IPS","OSI model"],
+      result:"A clear root cause and a layered set of network controls that could be configured on existing routers and firewalls.",
+      shows:"Packet-level troubleshooting and practical network security design."},
+    hospital:{title:"Hospital records server outage",meta:"Introduction to Security and Networking (IFN553) · Team of three · 2024 · Wrote the conclusions and recommendations",
+      problem:"A hospital's patient records server became unreachable, disrupting care. The team acted as network administrators investigating the cause.",
+      diagram:{type:"flow",steps:[["Report","Server unreachable"],["Confirm","Remote access test fails"],["Inspect","Wireshark, ICMP filter"],["Evidence","20 echo requests from many IPs in 0.4 s, no replies"],["Finding","ICMP flood, a DDoS"]]},
+      did:["Confirmed the fault by trying to reach the server remotely.","Compared normal ping behaviour against the captured traffic.","Filtered the capture for ICMP and found a burst of echo requests from many sources with no replies.","Identified a distributed denial of service against the server's availability.","Wrote recommendations for network controls to keep critical healthcare systems available."],
+      tools:["Wireshark","ICMP","Traffic analysis","Root cause analysis"],
+      result:"Root cause identified and a set of preventive network controls recommended for a critical healthcare service.",
+      shows:"Structured troubleshooting in a critical-infrastructure setting, written up for non-technical stakeholders."},
+    recon:{title:"Reconnaissance and enumeration of two subnets",meta:"Ethical Hacking and Penetration Testing (IFN656) · Individual · 2026",
+      problem:"Map an unknown network from a single Kali Linux host without any prior information, and without exploiting anything.",
+      diagram:{type:"net",zones:[["Assessment host",["Kali Linux over SSH"]],["Subnet A (/24)",["Linux web server with WordPress","Database server with MariaDB and phpMyAdmin"]],["Subnet B (/24)",["Windows server with SQL, RDP and FTP","Windows developer machine"]]]},
+      did:["Identified the reachable networks from the host's interfaces and left the out-of-scope jump network alone.","Found live hosts with Nmap ping sweeps.","Ran full port, service and OS detection scans on each host.","Found hidden web applications with Gobuster directory enumeration.","Checked services directly with Netcat and listed SMB shares with smbclient.","Drew a network map and documented each host's role and exposure."],
+      tools:["Kali Linux","SSH","Nmap","Gobuster","Netcat","smbclient","Network mapping"],
+      result:"A complete map of four hosts across two subnets with their services and likely roles, achieved strictly within scope.",
+      shows:"Network discovery, service identification and documentation, the same skills used when auditing or taking over an unfamiliar network."},
+    cloud:{title:"Cloud-deployed app with a CI/CD pipeline",meta:"Software Life Cycle Management (IFN636) · Team of four · 2025",
+      problem:"Take a traffic violation management system from requirements through to a tested cloud deployment, using professional development practice.",
+      diagram:{type:"flow",steps:[["Specify","Requirements and Figma designs"],["Build","React, Node.js, MongoDB"],["Test","Unit and API tests"],["Pipeline","GitHub Actions"],["Deploy","AWS EC2 with PM2"]]},
+      did:["Wrote the software requirements specification and designed the interface in Figma.","Built a three-tier application using seven design patterns.","Wrote unit tests with Mocha and Chai and tested the API with Postman.","Set up a GitHub Actions pipeline that tests and deploys on each change.","Deployed and ran the application on AWS EC2 under PM2."],
+      tools:["AWS EC2","GitHub Actions","PM2","React","Node.js","Express","MongoDB","Mocha","Chai","Postman","Figma"],
+      result:"All 16 unit tests and the API tests passed, and the application ran in the cloud with automated deployment.",
+      shows:"Cloud deployment, CI/CD and change control, plus disciplined testing from my SDET background."},
+    pentest:{title:"Penetration test of a segmented company network",meta:"Ethical Hacking and Penetration Testing (IFN656) · Team of three · 2026",
+      problem:"Act as the red team against a simulated office supplies company and show the business how an attacker could get in, how far they could go, and what to fix first.",
+      diagram:{type:"net",zones:[["DMZ",["FTP server","Web portal","Content management system"]],["Internal network",["Domain controller","Backup server","Staff workstations"]],["Backup network",["Linux backup host, found by pivoting"]]]},
+      sev:[["Critical",7],["High",7],["Medium",2],["Low",1]],
+      did:["Followed PTES and NIST SP 800-115: reconnaissance, vulnerability analysis, exploitation, post-exploitation and reporting.","Found weaknesses in internet-facing services, including command injection, SQL injection, path traversal and outdated software.","Moved from the DMZ into the internal network, where weak privilege controls and legacy protocols led to full Active Directory compromise.","Found an undocumented backup network and showed that a perimeter breach could reach disaster recovery systems.","Rated every finding by risk and business impact, and drew the network map of the attack path.","Wrote a remediation plan ordered to break the attack chains: input validation and parameterised queries, patching, Active Directory tiering, network segmentation and backup hardening."],
+      tools:["PTES","NIST SP 800-115","Kali Linux","Nmap","ffuf","Gobuster","Metasploit","Impacket","John the Ripper","Active Directory"],
+      result:"17 findings documented in a 30-page report with a network map, risk ratings and prioritised fixes.",
+      shows:"How network segmentation, patching and privilege control fail together in practice, and how to fix them in the right order.",
+      note:"Hostnames, credentials and step-by-step exploits are left out because the lab is still used for teaching."},
+    ir:{title:"Risk assessment and incident handling guide",meta:"Cyber Security and Governance (IFN635) · Team of four · 2025",
+      problem:"Help a 5,000-staff insurer with hybrid on-premises and cloud infrastructure understand its cyber risks and be ready to respond to an incident.",
+      diagram:{type:"flow",steps:[["Prepare","Roles, policy, contacts"],["Detect","Severity ratings"],["Contain","Limit the damage"],["Eradicate","Remove the cause"],["Recover","Meet RTO and RPO"],["Learn","Improve controls"]]},
+      did:["Identified threat and vulnerability pairs, including ransomware, outdated software, accidental data loss, flooding and power outages.","Ranked risks by priority and weighed the cost and benefit of each mitigation.","Ran a business impact analysis with recovery time and recovery point objectives for critical systems.","Wrote an incident response policy covering management commitment, scope, roles, severity ratings, performance measures and reporting.","Wrote an incident response plan across the full lifecycle."],
+      tools:["Risk assessment","Cost-benefit analysis","Business impact analysis","RTO and RPO","Incident response policy and plan","Cybersecurity frameworks"],
+      result:"A risk report for the CEO and a complete incident handling guide the organisation could adopt.",
+      shows:"Governance and service management: understanding business impact, planning recovery and running incidents in a structured way."},
+    phish:{title:"Phishing incident simulation lab",meta:"Human Factors in Cyber Security (IFN694) · Team of four · 2026",
+      problem:"Show how human behaviour shapes both attack and defence, by running controlled phishing campaigns against a fictional managed IT provider and then responding to the incident.",
+      diagram:{type:"net",zones:[["Attacker host",["Kali Linux","GoPhish","MailHog in Docker","Social-Engineer Toolkit","Nmap"]],["Isolated host-only network",["VirtualBox, no internet access"]],["Targets",["Staff workstation","Executive workstation"]]]},
+      did:["Built an isolated VirtualBox lab so no email or traffic could reach real users.","Reconfigured GoPhish and MailHog listeners so the target machines could reach them inside the lab.","Ran a broad credential-harvesting campaign themed as an IT helpdesk migration against general staff.","Ran a targeted business email compromise campaign spoofing the CEO against the finance lead.","Worked the incident through detection, triage, containment, eradication and recovery, starting from a staff report of a suspicious login page.","Mapped lessons learned to future technical and awareness controls."],
+      tools:["VirtualBox","Kali Linux","Lubuntu","GoPhish","MailHog","Docker","Social-Engineer Toolkit","Nmap","Incident response"],
+      result:"Both campaigns ran end to end in a safe lab, with a documented response and control improvements.",
+      shows:"Building isolated virtual lab environments, configuring services across virtual machines, and handling a security incident."}
+  };
+
+  const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const box=document.getElementById('case');
+  let lastFocus=null;
+  const diag=d=>d.type==='flow'
+    ?'<ol class="flow" style="--n:'+d.steps.length+'">'+d.steps.map(s=>'<li><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></li>').join('')+'</ol>'
+    :'<div class="zones">'+d.zones.map(z=>'<div class="zone"><b>'+esc(z[0])+'</b><ul>'+z[1].map(h=>'<li>'+esc(h)+'</li>').join('')+'</ul></div>').join('')+'</div>';
+  const openCase=(id,push)=>{
+    const c=CASES[id]; if(!c) return;
+    document.getElementById('case-title').textContent=c.title;
+    document.getElementById('case-meta').textContent=c.meta;
+    const max=c.sev?Math.max(...c.sev.map(x=>x[1])):1;
+    document.getElementById('case-body').innerHTML=
+      '<h3>The problem</h3><p>'+esc(c.problem)+'</p>'+
+      '<h3>'+(c.diagram.type==='flow'?'How it worked':'The environment')+'</h3>'+diag(c.diagram)+
+      (c.sev?'<h3>Findings by severity</h3><div class="sev">'+c.sev.map(x=>'<div><span>'+x[0]+'</span><i style="width:'+(x[1]/max*100)+'%"></i><em>'+x[1]+'</em></div>').join('')+'</div>':'')+
+      '<h3>What I did</h3><ol>'+c.did.map(d=>'<li>'+esc(d)+'</li>').join('')+'</ol>'+
+      '<h3>Tools and methods</h3><ul class="case-tools">'+c.tools.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'+
+      '<h3>Result</h3><p>'+esc(c.result)+'</p>'+
+      '<h3>Why it matters for ICT work</h3><p>'+esc(c.shows)+'</p>'+
+      (c.note?'<p class="case-note">'+esc(c.note)+'</p>':'')+
+      '<p class="case-note">Summary written from my graded QUT submission. The full report is available on request.</p>';
+    lastFocus=document.activeElement;
+    box.hidden=false; document.body.style.overflow='hidden';
+    box.querySelector('.case-panel').scrollTop=0;
+    box.querySelector('.case-close').focus();
+    if(push&&location.hash!=='#case-'+id){try{history.replaceState(null,'','#case-'+id)}catch(e){location.hash='case-'+id}}
+  };
+  const closeCase=()=>{
+    if(box.hidden) return;
+    box.hidden=true; document.body.style.overflow='';
+    if(location.hash.startsWith('#case-')){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}}
+    if(lastFocus) lastFocus.focus();
+  };
+  document.querySelectorAll('.case-btn').forEach(b=>b.addEventListener('click',()=>openCase(b.dataset.case,true)));
+  box.querySelectorAll('[data-close]').forEach(el=>el.addEventListener('click',closeCase));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCase()});
+  const fromHash=()=>{const h=location.hash.slice(1);if(h.startsWith('case-')&&CASES[h.slice(5)])openCase(h.slice(5),false);else closeCase()};
+  window.addEventListener('hashchange',fromHash);
+  fromHash();
 }
 </script>
 </body>
