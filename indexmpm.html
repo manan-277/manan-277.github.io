@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manan Mistry</title>
+<meta name="description" content="Manan Mistry: ICT engineer based in Brisbane, with a B.Tech in electronics and communication engineering, a Master of IT (cybersecurity major) from QUT, and enterprise test automation experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal page, confident and plain, for hiring managers in ICT and security
+   IDEA a metro map: the career is one line, each role or degree a station, the next stop still open
+   PICTURE a full-width route map of the path so far, colour-coded by study, work and project
+   COLOUR white ground, black ink, line colours red, blue, green, amber; night #0e1116
+   TYPE Figtree 800 for display, Figtree for text
+   LAYOUT title across the top, route map full width beneath; phone stacks title then a vertical line */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#0e1116,#f2f3f5);--soft:light-dark(#4a5260,#a9b0bc);--panel:light-dark(#f4f5f7,#171b22);--rule:light-dark(#dfe2e7,#2a303a);--red:#e6261f;--blue:light-dark(#0a5cff,#4d8bff);--green:#00a05a;--amber:#ffb400;--amberink:light-dark(#9a6200,#ffc533)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:6px;z-index:9}
+.skip:focus{left:16px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:12px max(5vw,16px);max-width:1240px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none}
+.logo i{width:22px;height:22px;border-radius:50%;border:5px solid var(--red);display:inline-block}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;color:var(--soft)}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--panel)}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,76px);font-weight:800}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800;margin-bottom:24px}
+h3{font-size:22px;font-weight:700}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.lead{font-size:clamp(18px,2vw,21px);max-width:36em;margin:20px 0 0;color:var(--soft)}
+.lead b{color:var(--ink)}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;margin:0;padding:20px 24px;background:var(--panel);border-radius:14px}
+.facts dt{color:var(--soft)}
+.facts dd{margin:0;font-weight:500}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.fig{position:relative;min-height:280px;margin-top:32px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{paint-order:stroke;stroke:var(--bg);stroke-width:5px;fill:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--soft);font-size:14px;margin-top:12px}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{width:22px;height:6px;border-radius:3px;display:inline-block}
+.note{font-size:14px;color:var(--soft);margin-top:16px}
+.alt{background:var(--panel)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px}
+.about p{margin:0 0 16px;font-size:17px;max-width:62ch}
+.work{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px}
+.card{background:var(--bg);border:1px solid var(--rule);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.tag i{width:14px;height:14px;border-radius:50%;border:4px solid currentColor}
+.ctx{color:var(--soft);font-size:15px;margin:0}
+.card p{margin:0}
+.take{border-top:1px solid var(--rule);padding-top:14px;color:var(--soft)}
+.take b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding:0;list-style:none}
+.chips li{font-size:14px;padding:5px 12px;border-radius:999px;background:var(--panel);white-space:nowrap}
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:20px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 24px}
+.filters button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.card[hidden]{display:none}
+.showmore{display:flex;justify-content:center;margin-top:28px}
+.showmore[hidden]{display:none}
+.showmore button{font:inherit;font-weight:700;min-height:48px;padding:0 24px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.showmore button:hover{background:var(--ink);color:var(--bg)}
+.showmore button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.count{color:var(--soft);font-size:15px;margin:-12px 0 20px}
+.more{margin-top:32px;padding:24px 28px;border-radius:16px;background:var(--panel)}
+.more h3{font-size:19px;margin-bottom:12px}
+.more ul{margin:0;padding-left:20px;columns:2 320px;column-gap:40px}
+.more li{margin-bottom:8px;break-inside:avoid;color:var(--soft)}
+.more b{color:var(--ink)}
+.kit section{border-top:6px solid var(--c);padding-top:16px}
+.kit h3{font-size:19px;margin-bottom:12px}
+.kit ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.kit li{color:var(--soft)}
+.path{list-style:none;margin:0;padding:0;max-width:860px}
+.path>li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:20px;position:relative;padding-bottom:36px}
+.path>li::before{content:"";position:absolute;left:12px;top:34px;bottom:4px;width:4px;border-radius:2px;background:color-mix(in srgb,var(--c) 30%,transparent)}
+.path>li:last-child{padding-bottom:0}
+.path>li:last-child::before{display:none}
+.path .dot{width:28px;height:28px;border-radius:50%;background:var(--bg);border:6px solid var(--c);margin-top:2px}
+.path b{display:block;font-size:19px;line-height:1.3}
+.path .when{display:block;color:var(--soft);margin:4px 0 10px;font-size:15px}
+.path ul{margin:0;padding-left:20px;max-width:72ch}
+.path ul li{margin-bottom:6px;color:var(--ink)}
+.path ul li::marker{color:var(--soft)}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.ed{background:var(--bg);border:1px solid var(--rule);border-radius:16px;padding:28px}
+.ed .when{color:var(--soft);margin:8px 0 16px}
+.ed dl{margin:0}
+.ed dt{font-weight:700}
+.ed dd{margin:2px 0 14px;color:var(--soft)}
+.certs{margin:24px 0 0;color:var(--soft)}
+.certs b{color:var(--ink)}
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px 56px;align-items:start}
+.links{display:grid;gap:12px}
+.links a{display:flex;justify-content:space-between;gap:12px;padding:18px 20px;border:1px solid var(--rule);border-radius:12px;text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+.links a:hover,.links a:focus-visible{border-color:var(--ink)}
+.links small{color:var(--soft);font-weight:400}
+footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
+
+@media(max-width:760px){.hero,.about,.contact,.work{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fig{min-height:460px}.filters{flex-wrap:nowrap;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding:0 16px 6px;scrollbar-width:none}.filters button{flex:none}nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}nav a{flex:none}.card{padding:22px}.ed{padding:22px}nav a{padding:10px 8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}.fig .run{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#about">Skip to content</a>
+<header>
+  <div class="bar">
+    <a class="logo" href="#top"><i></i>Manan Mistry</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#toolkit">Toolkit</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="band">
+    <div class="wrap">
+      <div class="hero">
+        <div>
+          <h1>Manan Mistry</h1>
+          <p class="lead">ICT engineer with a degree in <b>electronics and communication engineering</b> and a <b>Master of IT</b> from QUT, majoring in cybersecurity. Over two years as a software development engineer in test at Infosys, a year of hands-on IT support in Brisbane, and project work across networks, cloud, system integration and security.</p>
+          <div class="cta">
+            <a class="btn main" href="#contact">Get in touch</a>
+            <a class="btn" href="#work">See my work</a>
+          </div>
+        </div>
+        <dl class="facts">
+          <dt>Based in</dt><dd>Brisbane, Queensland</dd>
+          <dt>Focus</dt><dd>Networks, infrastructure, cloud and security</dd>
+          <dt>Master's</dt><dd>Master of IT, cybersecurity major (QUT, 2024 to 2026)</dd>
+          <dt>Bachelor's</dt><dd>B.Tech, Electronics and Communication Engineering (2016 to 2020)</dd>
+          <dt>Experience</dt><dd>SDET at Infosys (2+ years); IT support at Computer Republic (1 year)</dd>
+          <dt>Open to</dt><dd>ICT engineering, network, infrastructure and cloud roles</dd>
+        </dl>
+      </div>
+      <div class="fig" id="map" role="img" aria-label="Career route map: B.Tech in electronics and communication engineering 2016 to 2020, software development engineer in test at Infosys 2020 to 2023, Master of IT at QUT 2024 to 2026, IT support at Computer Republic 2025 to 2026, the Flood Intelligence industry project with Queensland Fire Department, and the next stop open."><svg id="mapsvg"></svg></div>
+      <div class="key">
+        <span><i style="background:var(--blue)"></i>Study</span>
+        <span><i style="background:var(--red)"></i>Work</span>
+        <span><i style="background:var(--green)"></i>Industry project</span>
+        <span><i style="background:var(--amber)"></i>Next stop</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <div class="about">
+        <div>
+          <p>I studied electronics and communication engineering at Dharmsinh Desai University, covering communication systems, data and computer communication, wireless, microwave and antennas, digital signal processing and embedded systems. My final-year industrial training was at ABB India, where I saw automated production lines controlled by PLCs.</p>
+          <p>I then spent over two years at Infosys as a software development engineer in test on the Automated Production Verification project for Northern Trust, a Chicago bank. I turned business requirements into automated checks with Selenium and UFT, worked in Agile teams with Jenkins, Jira and HP ALM, monitored application health reports and raised critical incidents with the application teams.</p>
+        </div>
+        <div>
+          <p>In Brisbane I completed a Master of Information Technology at QUT, majoring in cybersecurity, while working a year in IT support at Computer Republic: fixing hardware, software and malware problems, setting up and migrating devices, and supporting home users and small businesses.</p>
+          <p>The Master's took me across the whole stack, from troubleshooting networks with packet captures to deploying on AWS, testing a company network end to end and writing incident response plans. For my industry project I led backend and integration work on a flood-intelligence system for the Queensland Fire Department. Engineering, IT and security together are what I want to keep building on.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="work">
+    <div class="wrap">
+      <h2>Selected work</h2>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" id="f-all" data-f="all" aria-pressed="true">All</button>
+        <button type="button" id="f-net" data-f="net" aria-pressed="false">Networks and infrastructure</button>
+        <button type="button" id="f-cloud" data-f="cloud" aria-pressed="false">Cloud and software</button>
+        <button type="button" id="f-sec" data-f="sec" aria-pressed="false">Security</button>
+        <button type="button" id="f-gov" data-f="gov" aria-pressed="false">Governance and service</button>
+        <button type="button" id="f-ind" data-f="ind" aria-pressed="false">Industry</button>
+        <button type="button" id="f-eng" data-f="eng" aria-pressed="false">Electronics</button>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="work" id="cards">
+        <article class="card" data-c="ind cloud">
+          <span class="tag" style="color:var(--green)"><i></i>Industry project · IFN735 / IFN736</span>
+          <h3>Advancing Flood Intelligence for Queensland Fire Department</h3>
+          <p class="ctx">Team of five · Backend and integration lead</p>
+          <p>A flood-intelligence dashboard that brings cyclone tracks, river catchments, river gauges and satellite water observations from the Bureau of Meteorology, Digital Earth Australia and Queensland open data into one interactive map for QFD decision-makers.</p>
+          <p class="take"><b>Why it matters:</b> a working system for an emergency services client, built across two semesters with sprints, stand-ups and sprint reviews.</p>
+          <ul class="chips"><li>React</li><li>Leaflet</li><li>GeoJSON</li><li>REST APIs</li><li>Node.js</li><li>Spring Boot</li><li>PostgreSQL</li><li>MongoDB Atlas</li><li>Python</li><li>GeoPandas</li><li>Jira</li></ul>
+        </article>
+        <article class="card" data-c="net">
+          <span class="tag" style="color:var(--blue)"><i></i>Networks and security · IFN658</span>
+          <h3>Cisco routing, switching and secure network labs</h3>
+          <p class="ctx">Weekly practicals in Cisco Packet Tracer</p>
+          <p>Designed and applied IPv4 addressing schemes, subnetting and supernetting; configured static and RIP routing; segmented networks with VLANs and VTP; enabled inter-VLAN routing with router-on-a-stick and a Layer 3 switch; and restricted traffic with standard and extended ACLs. Also configured Linux and Windows networking on virtual machines.</p>
+          <ul class="chips"><li>Cisco Packet Tracer</li><li>Static and RIP routing</li><li>VLANs</li><li>VTP</li><li>Inter-VLAN routing</li><li>ACLs</li><li>Subnetting</li></ul>
+        </article>
+        <article class="card" data-c="net gov">
+          <span class="tag" style="color:var(--blue)"><i></i>Networks and security · IFN658</span>
+          <h3>Packet capture analysis: fragmentation denial of service</h3>
+          <p class="ctx">Team of three · Wireshark investigation and network defence design</p>
+          <p>Found overlapping IP fragments, invalid source MAC addresses and unanswered ICMP requests in a capture, identified a Ping of Death attack, and designed defences: a stateful firewall with fragment reassembly inspection, ICMP rate limiting and packet size filtering, mapped to the OSI layers they work at.</p>
+          <ul class="chips"><li>Wireshark</li><li>IP and ICMP headers</li><li>Stateful firewall</li><li>ACLs</li><li>IPS</li><li>OSI model</li></ul>
+        </article>
+        <article class="card" data-c="net gov">
+          <span class="tag" style="color:var(--blue)"><i></i>Security and networking · IFN553</span>
+          <h3>Hospital records server outage investigation</h3>
+          <p class="ctx">Team of three · Conclusions and recommendations</p>
+          <p>Investigated why a hospital's patient records server stopped responding. Traffic analysis showed a flood of ICMP echo requests from many addresses with no replies, a distributed denial of service attack. Recommended network controls to keep critical healthcare services available.</p>
+          <ul class="chips"><li>Wireshark</li><li>ICMP</li><li>DDoS</li><li>Root cause analysis</li><li>Healthcare</li></ul>
+        </article>
+        <article class="card" data-c="sec net">
+          <span class="tag" style="color:var(--red)"><i></i>Ethical hacking · IFN656</span>
+          <h3>Reconnaissance and enumeration of two subnets</h3>
+          <p class="ctx">Individual · Black-box assessment from a Kali host</p>
+          <p>Discovered and profiled every live host across two subnets, including a WordPress web server, a MariaDB and phpMyAdmin database server, a Windows SQL, RDP and FTP server and a developer machine, then drew the network map. Stayed strictly within scope with no exploitation.</p>
+          <ul class="chips"><li>Kali Linux</li><li>Nmap</li><li>Gobuster</li><li>Netcat</li><li>smbclient</li><li>Network mapping</li></ul>
+        </article>
+        <article class="card" data-c="cloud net">
+          <span class="tag" style="color:var(--green)"><i></i>Software life cycle management · IFN636</span>
+          <h3>Cloud-deployed app with a CI/CD pipeline</h3>
+          <p class="ctx">Team of four · Requirements to deployment</p>
+          <p>A traffic violation management system taken from requirements and Figma designs to a three-tier app using seven design patterns, deployed on AWS EC2 with an automated GitHub Actions pipeline. Every unit and API test passed before release.</p>
+          <ul class="chips"><li>AWS EC2</li><li>GitHub Actions</li><li>PM2</li><li>React</li><li>Node.js</li><li>MongoDB</li><li>Mocha and Chai</li><li>Postman</li></ul>
+        </article>
+        <article class="card" data-c="sec net">
+          <span class="tag" style="color:var(--red)"><i></i>Ethical hacking · IFN656</span>
+          <h3>Simulated penetration test of a company network</h3>
+          <p class="ctx">Team of three · Full red-team engagement and report</p>
+          <p>Tested a simulated organisation across a DMZ, an internal Active Directory subnet and a backup subnet that was only found by pivoting through a compromised server. Chained web application flaws into full domain compromise, then wrote risk-rated findings and a remediation plan for the business.</p>
+          <p class="take"><b>Why it matters:</b> shows how weak segmentation and legacy services let one perimeter breach reach backup and recovery systems.</p>
+          <ul class="chips"><li>PTES</li><li>NIST SP 800-115</li><li>Nmap</li><li>Metasploit</li><li>Impacket</li><li>John the Ripper</li><li>Active Directory</li><li>Network segmentation</li></ul>
+        </article>
+        <article class="card" data-c="ind cloud">
+          <span class="tag" style="color:var(--green)"><i></i>Industry · Infosys</span>
+          <h3>Automated Production Verification for Northern Trust</h3>
+          <p class="ctx">Software development engineer in test · Chicago bank, delivered from Bangalore</p>
+          <p>Automated test scripts in Java, Selenium WebDriver and TestNG across many of the bank's applications to keep production stable after every release, with frontend and backend validations, health-check monitoring and immediate escalation of critical incidents.</p>
+          <ul class="chips"><li>Java</li><li>Selenium WebDriver</li><li>HP UFT</li><li>TestNG</li><li>SoapUI</li><li>Jenkins</li><li>Maven</li><li>Jira</li><li>HP ALM</li><li>SQL Server</li><li>Oracle</li></ul>
+        </article>
+        <article class="card" data-c="gov">
+          <span class="tag" style="color:var(--amberink)"><i></i>Cyber security and governance · IFN635</span>
+          <h3>Incident handling guide for an insurer</h3>
+          <p class="ctx">Team of four · Business impact analysis, policy and plan</p>
+          <p>For a 5,000-staff insurer with hybrid on-premises and cloud infrastructure: a business impact analysis with recovery time and recovery point objectives, an incident response policy with roles and severity ratings, and a response plan covering the full incident lifecycle.</p>
+          <ul class="chips"><li>Business impact analysis</li><li>RTO and RPO</li><li>Incident response</li><li>Policy writing</li></ul>
+        </article>
+        <article class="card" data-c="gov">
+          <span class="tag" style="color:var(--amberink)"><i></i>Cyber security and governance · IFN635</span>
+          <h3>Cyber risk assessment</h3>
+          <p class="ctx">Team of four · Risk management report for the client CEO</p>
+          <p>Identified threat and vulnerability pairs for the same insurer, including ransomware, outdated software, accidental data loss and flooding, ranked them by priority and weighed the cost and benefit of each mitigation.</p>
+          <ul class="chips"><li>Risk assessment</li><li>Threat and vulnerability pairs</li><li>Cost-benefit analysis</li></ul>
+        </article>
+        <article class="card" data-c="net">
+          <span class="tag" style="color:var(--blue)"><i></i>Computer systems fundamentals · IFN551</span>
+          <h3>Computer architecture and assembly programming</h3>
+          <p class="ctx">Individual</p>
+          <p>How processors, memory and instructions work underneath, with a low-level program written in Little Man Computer assembly.</p>
+          <ul class="chips"><li>Computer architecture</li><li>Assembly</li></ul>
+        </article>
+        <article class="card" data-c="sec gov net">
+          <span class="tag" style="color:var(--red)"><i></i>Human factors in cyber security · IFN694</span>
+          <h3>Phishing incident simulation lab</h3>
+          <p class="ctx">Team of four · Attack simulation and incident response</p>
+          <p>Built an isolated VirtualBox lab with a Kali attacker and two Lubuntu workstations on a host-only network, ran phishing and spear-phishing campaigns against a fictional managed IT provider, then worked the incident through detection, triage, containment, eradication and recovery.</p>
+          <ul class="chips"><li>VirtualBox</li><li>Kali Linux</li><li>GoPhish</li><li>MailHog</li><li>Docker</li><li>Social-Engineer Toolkit</li><li>Incident response</li></ul>
+        </article>
+        <article class="card" data-c="sec net">
+          <span class="tag" style="color:var(--red)"><i></i>Hands-on labs · TryHackMe</span>
+          <h3>Practical security labs and CTF challenges</h3>
+          <p class="ctx">QUT curriculum · Defensive, offensive and governance tracks</p>
+          <p>Reconnaissance and network diagnostics, OWASP Top 10 testing and privilege escalation, SIEM and log analysis, the NIST incident response lifecycle, digital forensics, threat hunting and OSINT, plus Capture the Flag challenges.</p>
+          <ul class="chips"><li>Nmap</li><li>Hydra</li><li>dig, whois, traceroute</li><li>OWASP Top 10</li><li>SIEM and ELK</li><li>Digital forensics</li><li>Threat hunting</li></ul>
+        </article>
+        <article class="card" data-c="sec">
+          <span class="tag" style="color:var(--red)"><i></i>Software security · IFN657</span>
+          <h3>Software security analysis and fuzzing</h3>
+          <p class="ctx">Individual analysis and team fuzzing project</p>
+          <p>Exploited stack and heap overflows, integer overflows and format string bugs in C programs, showed how protection mechanisms can be bypassed, fuzzed target programs, and covered web vulnerabilities such as SQL injection, XSS and CSRF, each with secure coding fixes.</p>
+          <ul class="chips"><li>Buffer overflows</li><li>Format string bugs</li><li>Fuzzing</li><li>SQL injection, XSS, CSRF</li><li>Secure coding</li></ul>
+        </article>
+        <article class="card" data-c="gov">
+          <span class="tag" style="color:var(--amberink)"><i></i>Human factors in cyber security · IFN694</span>
+          <h3>Human-centric vulnerability analysis</h3>
+          <p class="ctx">Individual · Real-world organisation</p>
+          <p>Assessed how staff behaviour, decision-making and social engineering shape an organisation's security posture, and proposed a mitigation strategy.</p>
+          <ul class="chips"><li>Social engineering</li><li>Human factors</li><li>Mitigation strategy</li></ul>
+        </article>
+        <article class="card" data-c="gov">
+          <span class="tag" style="color:var(--amberink)"><i></i>Human factors in cyber security · IFN694</span>
+          <h3>Security awareness program design</h3>
+          <p class="ctx">Team of four, plus individual analysis</p>
+          <p>A structured security awareness program for a case-study organisation, built around the human risks it faces and the way cybercrime groups target staff.</p>
+          <ul class="chips"><li>Awareness training</li><li>Behaviour change</li><li>Stakeholder engagement</li></ul>
+        </article>
+        <article class="card" data-c="eng">
+          <span class="tag" style="color:var(--ink)"><i></i>B.Tech project · 2019</span>
+          <h3>Active noise cancellation system</h3>
+          <p class="ctx">Signal processing</p>
+          <p>Designed and simulated an active noise cancellation system that cancels ambient noise using the adaptive LMS algorithm, the technique behind noise-cancelling headphones and hearing aids.</p>
+          <ul class="chips"><li>Digital signal processing</li><li>LMS adaptive filter</li><li>SCILAB</li></ul>
+        </article>
+        <article class="card" data-c="eng">
+          <span class="tag" style="color:var(--ink)"><i></i>B.Tech project · 2017</span>
+          <h3>Mobile phone detector</h3>
+          <p class="ctx">RF and communications</p>
+          <p>A device that detects active mobile phones nearby by sensing their RF emissions, using filtering, demodulation and signal-strength analysis. Useful for exam halls and other restricted areas.</p>
+          <ul class="chips"><li>RF signals</li><li>Demodulation</li><li>Signal strength analysis</li></ul>
+        </article>
+        <article class="card" data-c="eng">
+          <span class="tag" style="color:var(--ink)"><i></i>B.Tech project · 2018</span>
+          <h3>Arduino paper piano</h3>
+          <p class="ctx">Embedded systems</p>
+          <p>A playable paper piano with capacitive touch keys, a menu system and preset songs, combining hardware, firmware and a simple user interface.</p>
+          <ul class="chips"><li>Arduino</li><li>Capacitive sensing</li><li>Embedded C</li></ul>
+        </article>
+        <article class="card" data-c="eng">
+          <span class="tag" style="color:var(--ink)"><i></i>B.Tech project · 2018</span>
+          <h3>Electric guitar tuner</h3>
+          <p class="ctx">Analogue electronics</p>
+          <p>A tuner built from NE555 timer ICs that generate precise reference frequencies for the six standard guitar strings.</p>
+          <ul class="chips"><li>NE555 timers</li><li>Oscillators</li><li>Circuit design</li></ul>
+        </article>
+      </div>
+      <div class="showmore"><button type="button" id="more-btn" aria-expanded="false" aria-controls="cards">Show all projects</button></div>
+      <div class="more">
+        <h3>Other coursework</h3>
+        <ul>
+          <li><b>Slabs, a vinyl record shop</b> (IFN557 Rapid Web Development): MVC e-commerce site with listings, genre browsing, wishlist and cart</li>
+          <li><b>C# object-oriented application</b> (IFN556): abstraction, encapsulation and inheritance applied to a practical problem</li>
+          <li><b>Police data dashboard</b>: interactive Tableau dashboard over a large police and criminal-history dataset</li>
+          <li><b>Machine Learning</b> (IFN580): churn models for a European bank, plus clustering, LSTM forecasting, BERT classification and a fine-tuned T5 model</li>
+          <li><b>Databases</b> (IFN554): relational design and SQL</li>
+          <li><b>Systems Analysis and Design</b> (IFN552): requirements and system models</li>
+          <li><b>Management Information Systems</b> (IFN558): a digital dashboard and a presentation on IT ethics</li>
+          <li><b>Human-Centred Design</b> (IFN637): user research, prototyping and evaluation</li>
+          <li><b>Introduction to Research</b> (INN700): literature review and a full research proposal</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="toolkit">
+    <div class="wrap">
+      <h2>Toolkit</h2>
+      <div class="kit">
+        <section style="--c:var(--blue)"><h3>Networks and infrastructure</h3><ul><li>Cisco routing and switching (Packet Tracer)</li><li>VLANs, VTP and inter-VLAN routing</li><li>Static and RIP routing, subnetting</li><li>TCP/IP and the OSI model</li><li>Packet analysis with Wireshark</li><li>ping, traceroute, nslookup, dig, whois</li><li>Network discovery and mapping with Nmap</li><li>Network segmentation and DMZs</li><li>Firewalls, ACLs and IPS</li><li>Linux and Windows server environments</li></ul></section>
+        <section style="--c:var(--green)"><h3>Cloud, systems and support</h3><ul><li>AWS EC2 and GitHub Actions CI/CD</li><li>Jenkins, Maven, Git and Bitbucket</li><li>VirtualBox and Docker</li><li>Windows 10 and 11, Microsoft 365</li><li>Device setup, data migration and recovery</li><li>Custom PC builds and testing</li><li>Hardware repair and upgrades</li><li>SQL Server, Oracle, PostgreSQL, MongoDB</li></ul></section>
+        <section style="--c:var(--red)"><h3>Security</h3><ul><li>Vulnerability assessment and penetration testing</li><li>Active Directory security</li><li>Kali Linux, Metasploit, Impacket, Hydra</li><li>SIEM concepts, ELK and log analysis</li><li>OWASP Top 10 and MITRE ATT&amp;CK</li><li>Digital forensics, threat hunting, OSINT</li><li>Phishing simulation and awareness</li><li>Malware troubleshooting</li><li>Fuzzing and software security</li></ul></section>
+        <section style="--c:var(--amber)"><h3>Governance and service</h3><ul><li>Risk assessment and cost-benefit</li><li>Business impact analysis, RTO and RPO</li><li>Incident response policy and plans</li><li>PTES and NIST SP 800-115</li><li>Incident escalation and health-check monitoring</li><li>Agile and Scrum with Jira and HP ALM</li></ul></section>
+        <section style="--c:var(--ink)"><h3>Engineering and code</h3><ul><li>Communication systems, RF and wireless</li><li>Digital signal processing</li><li>Embedded systems, microcontrollers, Arduino</li><li>PLCs and ladder logic (introductory)</li><li>Java, Python, C#, C, JavaScript, SQL</li><li>Selenium, UFT, TestNG, JUnit, SoapUI, Postman</li></ul></section>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <ol class="path">
+        <li style="--c:var(--red)"><span class="dot"></span><div><b>IT Support and Customer Service</b><span class="when">Computer Republic, Browns Plains, Brisbane · Feb 2025 to Feb 2026</span>
+          <ul><li>Level 1 support for desktops, laptops and mobile devices: hardware, software, operating system and malware issues</li><li>Set up new devices end to end: OS installs, software, user configuration and data migration</li><li>SSD, RAM and storage upgrades and repairs; printers and peripherals</li><li>In-store and on-site support for home users and small businesses, explained in plain language</li></ul></div></li>
+        <li style="--c:var(--red)"><span class="dot"></span><div><b>Software Development Engineer in Test</b><span class="when">Infosys, Bangalore · Client: Northern Trust, Chicago · Mar 2021 to Feb 2023</span>
+          <ul><li>Reviewed requirements with application teams and assessed what could be automated</li><li>Wrote automated test scripts in Java with Selenium WebDriver and TestNG, the core of the role, covering frontend and backend validations; also automated with HP UFT</li><li>Prepared test strategies, plans and estimates</li><li>Worked in Agile and Scrum teams with Jenkins and Maven CI/CD, Jira and HP ALM</li><li>Monitored application health-check reports and escalated critical incidents straight to the app teams</li><li>Onboarded new team members through knowledge-transfer sessions</li></ul></div></li>
+        <li style="--c:var(--red)"><span class="dot"></span><div><b>Systems Engineer Trainee</b><span class="when">Infosys, Bangalore · Nov 2020 to Feb 2021</span>
+          <ul><li>Training in Java SE8, data structures, SDLC models, RDBMS, Agile, Jenkins, Bitbucket, Jira, ALM and Selenium</li></ul></div></li>
+        <li style="--c:var(--red)"><span class="dot"></span><div><b>Project Intern</b><span class="when">ABB India, Vadodara · Dec 2019 to Mar 2020</span>
+          <ul><li>Studied production and electrical testing of coils for motors and generators</li><li>Learned how a PLC-controlled vacuum pressure impregnation plant runs, and ladder logic programming</li><li>Took part in quality control and kept test documentation for traceability</li></ul></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band alt" id="education">
+    <div class="wrap">
+      <h2>Education</h2>
+      <div class="edu">
+        <article class="ed">
+          <h3>Master of Information Technology, Cybersecurity major</h3>
+          <p class="when">Queensland University of Technology, Brisbane · Jul 2024 to Jul 2026</p>
+          <dl>
+            <dt>Networks and infrastructure</dt><dd>Networks and Security; Introduction to Security and Networking; Computer Systems Fundamentals</dd>
+            <dt>Security</dt><dd>Ethical Hacking and Penetration Testing; Software Security; Cyber Security and Governance; Human Factors in Cyber Security</dd>
+            <dt>Software and systems</dt><dd>Software Life Cycle Management; Systems Analysis and Design; Databases; Rapid Web Development; Object Oriented Programming; Introduction to Programming; Machine Learning</dd>
+            <dt>Business and people</dt><dd>Management Information Systems; Human-Centred Design of IT Systems; Introduction to Research</dd>
+            <dt>Industry project</dt><dd>Two semesters with the Queensland Fire Department (IFN735 and IFN736)</dd>
+          </dl>
+        </article>
+        <article class="ed">
+          <h3>Bachelor of Technology, Electronics and Communication Engineering</h3>
+          <p class="when">Dharmsinh Desai University, Nadiad, India · NAAC accredited · Aug 2016 to May 2020</p>
+          <dl>
+            <dt>Communications and networks</dt><dd>Data and Computer Communication; Communication Systems; Electronic Communication; Wireless Communication; Microwave and Antennas; Electromagnetic Fields; Coding Theory and Compression</dd>
+            <dt>Electronics and embedded</dt><dd>Digital Electronics; Linear Electronics I and II; Embedded Systems; Microcontroller Applications; Advanced Microprocessors; CMOS VLSI Design; Power Electronics; Electronics Instrumentation</dd>
+            <dt>Signals and control</dt><dd>Digital Signal Processing; Image Processing; Control Theory; Network Analysis</dd>
+            <dt>Computing</dt><dd>Linux OS and C Programming; C Programming II; Object Oriented Programming</dd>
+            <dt>Industry</dt><dd>Final-semester industrial training at ABB India</dd>
+          </dl>
+        </article>
+      </div>
+      <p class="certs"><b>Certifications:</b> Infosys certified Java SE8 Developer · Selenium Basic and Advanced Automation Tester · Global Agile Developer · DevOps Professional · ISC2 Certified in Cybersecurity (in progress)</p>
+    </div>
+  </section>
+
+  <section class="band" id="contact">
+    <div class="wrap contact">
+      <div>
+        <h2>Get in touch</h2>
+        <p class="lead" style="margin-top:0">I'm open to ICT engineering roles across networks, infrastructure, cloud and security, in Brisbane and across Australia. The quickest way to reach me is email.</p>
+      </div>
+      <div class="links">
+        <a href="mailto:mananpmistry@gmail.com">Email <small>mananpmistry@gmail.com</small></a>
+        <a href="https://www.linkedin.com/in/mananpmistry">LinkedIn <small>linkedin.com/in/mananpmistry</small></a>
+        <a href="https://github.com/manan-277">GitHub <small>github.com/manan-277</small></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band" style="padding-block:24px">
+  <div class="wrap">© 2026 Manan Mistry · Brisbane, Australia</div>
+</footer>
+
+<script>
+{
+  const stops=[
+    {t:"B.Tech, ECE",s:"DDU · 2016 to 2020",c:"--blue"},
+    {t:"SDET, Infosys",s:"2020 to 2023",c:"--red"},
+    {t:"Master of IT",s:"QUT · 2024 to 2026",c:"--blue"},
+    {t:"IT Support",s:"Computer Republic · 2025 to 2026",c:"--red"},
+    {t:"Flood Intelligence",s:"QFD industry project",c:"--green"},
+    {t:"Next stop",s:"ICT engineering",c:"--amber",open:true}
+  ];
+  const fig=document.getElementById("map");
+  const svg=document.getElementById("mapsvg");
+  const v=n=>`var(${n})`;
+  const draw=()=>{
+    const W=fig.clientWidth,H=fig.clientHeight,n=stops.length;
+    let out="";
+    if(W>=600){
+      const pad=Math.min(110,W/(n*2)),y=H/2,step=(W-pad*2)/(n-1);
+      const xs=stops.map((_,i)=>pad+i*step);
+      for(let i=0;i<n-1;i++){
+        const dash=stops[i+1].open?' stroke-dasharray="14 10"':'';
+        out+=`<line x1="${xs[i]}" y1="${y}" x2="${xs[i+1]}" y2="${y}" stroke="${v(stops[i+1].c)}" stroke-width="14" stroke-linecap="round"${dash}/>`;
+      }
+      stops.forEach((p,i)=>{
+        const up=i%2===0,ty=up?y-62:y+66;
+        out+=`<line x1="${xs[i]}" y1="${y}" x2="${xs[i]}" y2="${up?y-38:y+38}" stroke="${v("--rule")}" stroke-width="2"/>`;
+        out+=`<circle cx="${xs[i]}" cy="${y}" r="17" fill="${v("--bg")}" stroke="${v(p.c)}" stroke-width="8"${p.open?' stroke-dasharray="6 5"':''}/>`;
+        out+=`<text x="${xs[i]}" y="${ty}" text-anchor="middle" font-size="17" font-weight="700">${p.t}</text>`;
+        out+=`<text x="${xs[i]}" y="${ty+22}" text-anchor="middle" font-size="14" style="fill:var(--soft)">${p.s}</text>`;
+      });
+    }else{
+      const x=26,top=24,step=(H-top*2)/(n-1);
+      const ys=stops.map((_,i)=>top+i*step);
+      for(let i=0;i<n-1;i++){
+        const dash=stops[i+1].open?' stroke-dasharray="14 10"':'';
+        out+=`<line x1="${x}" y1="${ys[i]}" x2="${x}" y2="${ys[i+1]}" stroke="${v(stops[i+1].c)}" stroke-width="12" stroke-linecap="round"${dash}/>`;
+      }
+      stops.forEach((p,i)=>{
+        out+=`<circle cx="${x}" cy="${ys[i]}" r="15" fill="${v("--bg")}" stroke="${v(p.c)}" stroke-width="7"${p.open?' stroke-dasharray="6 5"':''}/>`;
+        out+=`<text x="${x+32}" y="${ys[i]-2}" font-size="16" font-weight="700">${p.t}</text>`;
+        out+=`<text x="${x+32}" y="${ys[i]+18}" font-size="14" style="fill:var(--soft)">${p.s}</text>`;
+      });
+    }
+    svg.innerHTML=out;
+  };
+  const ro=new ResizeObserver(draw);
+  ro.observe(fig);
+  const btns=[...document.querySelectorAll('.filters button')];
+  const cards=[...document.querySelectorAll('#cards .card')];
+  const moreWrap=document.querySelector('.showmore');
+  const moreBtn=document.getElementById('more-btn');
+  const count=document.getElementById('count');
+  const LIMIT=6;
+  let filter='all',expanded=false;
+  const render=()=>{
+    const match=cards.filter(c=>filter==='all'||c.dataset.c.split(' ').includes(filter));
+    const limit=(filter==='all'&&!expanded)?LIMIT:match.length;
+    cards.forEach(c=>{c.hidden=true});
+    match.forEach((c,i)=>{c.hidden=i>=limit});
+    moreWrap.hidden=!(filter==='all'&&match.length>LIMIT);
+    moreBtn.textContent=expanded?'Show fewer projects':'Show all '+match.length+' projects';
+    moreBtn.setAttribute('aria-expanded',String(expanded));
+    count.textContent=filter==='all'?(expanded?match.length+' projects':'Showing '+Math.min(limit,match.length)+' of '+match.length+' projects'):match.length+(match.length===1?' project':' projects');
+  };
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    filter=b.dataset.f;
+    btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    render();
+  }));
+  moreBtn.addEventListener('click',()=>{
+    expanded=!expanded; render();
+    if(!expanded) document.getElementById('work').scrollIntoView({behavior:'smooth'});
+  });
+  render();
+}
+</script>
+</body>
+</html>
